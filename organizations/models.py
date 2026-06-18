@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User 
 
 # Create your models here.
 class Organizations(models.Model):
@@ -16,6 +16,9 @@ class Employee(models.Model):
     user=models.OneToOneField(User,on_delete=models.CASCADE)
     is_admin=models.BooleanField(default=True)
     #smthing like read only 
+
+    reset_token=models.CharField(max_length=100,blank=True,null=True)
+    token_created_at=models.DateTimeField(blank=True,null=True)
     def __str__(self):
         return f"{self.user.username}"
     
@@ -30,8 +33,7 @@ class Project(models.Model):
     
 class Task(models.Model):
     title=models.CharField(max_length=200)
-    Project=models.ForeignKey(Project,on_delete=models.CASCADE)
-    deadline=models.DateTimeField()
+    project=models.ForeignKey(Project,on_delete=models.CASCADE)
     assigned_to=models.ManyToManyField(Employee,blank=True)
 
     def __str__(self):
